@@ -77,6 +77,7 @@ const width = computed(() => props.node.attrs.width);
 const height = computed(() => props.node.attrs.height);
 const display = computed(() => props.node.attrs.display);
 const imageViewClass = computed(() => ["image-view", `image-view--${display.value}`]);
+const resolvePos = () => (typeof props.getPos === "function" ? props.getPos() : null);
 
 const loadImage = async (): Promise<void> => {
 	const result: any = await resolveImg(src.value);
@@ -95,8 +96,8 @@ const updateSelectionState = () => {
 	const { editor } = props;
 	if (editor) {
 		const { from, to } = editor.state.selection;
-		const pos = props.getPos();
-		selected.value = from === to && from === pos;
+		const pos = resolvePos();
+		selected.value = typeof pos === "number" && from === to && from === pos;
 	}
 };
 
@@ -115,8 +116,11 @@ onUnmounted(() => {
 });
 
 const selectImage = () => {
-	props.editor?.commands.setNodeSelection(props.getPos());
-	selected.value = true;
+	const pos = resolvePos();
+	if (typeof pos === "number") {
+		props.editor?.commands.setNodeSelection(pos);
+		selected.value = true;
+	}
 };
 
 // 图片缩放

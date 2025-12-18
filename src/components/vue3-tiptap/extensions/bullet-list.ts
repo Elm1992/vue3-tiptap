@@ -12,9 +12,13 @@ const TextStyleName = "textStyle";
 
 const CustomBulletList = BulletList.extend<BulletListType>({
 	addOptions() {
+		const parent = this.parent?.();
 		return {
-			...this.parent?.(),
-			defaultStyle: ""
+			...parent,
+			defaultStyle: "",
+			keepAttributes: parent?.keepAttributes ?? false,
+			keepMarks: parent?.keepMarks ?? true,
+			itemTypeName: parent?.itemTypeName ?? "listItem"
 		};
 	},
 	addAttributes() {

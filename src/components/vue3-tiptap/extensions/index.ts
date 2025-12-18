@@ -4,7 +4,7 @@ export { default as Color } from "@tiptap/extension-color";
 export { default as Highlight } from "@tiptap/extension-highlight";
 export { default as TextAlign } from "@tiptap/extension-text-align";
 export { default as FontFamily } from "@tiptap/extension-font-family";
-export { default as Table } from "@tiptap/extension-table";
+export { Table } from "@tiptap/extension-table";
 export { default as TableHeader } from "@tiptap/extension-table-header";
 export { default as TableRow } from "@tiptap/extension-table-row";
 export { default as TableCell } from "@tiptap/extension-table-cell";

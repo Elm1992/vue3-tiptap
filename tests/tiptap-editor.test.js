@@ -158,11 +158,12 @@ vi.mock('@/components/vue3-tiptap/extensions/index', () => ({
   CodeBlockLights: {
     configure: vi.fn(() => ({ name: 'code-block-lights' }))
   },
-  searchReplace: { name: 'search-replace' },
+  SearchReplace: { name: 'search-replace' },
   Iframe: { name: 'iframe' },
   CustomTextStyle: { name: 'custom-text-style' },
   FormatBrush: { name: 'format-brush' },
   LineHeight: { name: 'line-height' },
+  Pdf: { name: 'pdf' },
   lowlight: {}
 }));
 
@@ -314,8 +315,8 @@ describe('Vue3Tiptap Editor', () => {
     const destroySpy = vi.fn();
     const component = wrapper.vm;
     
-    if (component.editor) {
-      component.editor.destroy = destroySpy;
+    if (component.editor?.value) {
+      component.editor.value.destroy = destroySpy;
       await wrapper.unmount();
       expect(destroySpy).toHaveBeenCalled();
     } else {
@@ -446,9 +447,10 @@ describe('Tiptap Editor 功能测试', () => {
 
   it('应该能够获取编辑器内容', () => {
     const component = wrapper.vm;
-    if (component.editor) {
-      expect(component.editor.getHTML()).toBe('<p>Test content</p>');
-      expect(component.editor.getJSON()).toEqual({
+    const instanceEditor = component.editor?.value;
+    if (instanceEditor) {
+      expect(instanceEditor.getHTML()).toBe('<p>Test content</p>');
+      expect(instanceEditor.getJSON()).toEqual({
         type: 'doc',
         content: [
           {
@@ -469,8 +471,9 @@ describe('Tiptap Editor 功能测试', () => {
 
   it('应该能够检查命令是否可用', () => {
     const component = wrapper.vm;
-    if (component.editor) {
-      expect(component.editor.can('toggleBold')).toBe(true);
+    const instanceEditor = component.editor?.value;
+    if (instanceEditor) {
+      expect(instanceEditor.can('toggleBold')).toBe(true);
     } else {
       expect(wrapper.find('.vue3-tiptap').exists()).toBe(true);
     }
@@ -478,8 +481,9 @@ describe('Tiptap Editor 功能测试', () => {
 
   it('应该能够检查当前状态', () => {
     const component = wrapper.vm;
-    if (component.editor) {
-      expect(component.editor.isActive('bold')).toBe(false);
+    const instanceEditor = component.editor?.value;
+    if (instanceEditor) {
+      expect(instanceEditor.isActive('bold')).toBe(false);
     } else {
       expect(wrapper.find('.vue3-tiptap').exists()).toBe(true);
     }

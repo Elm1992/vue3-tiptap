@@ -103,3 +103,4 @@ The project is mainly based on the following projects
 
 - 2024.03.15 version 1.0.0
 - 2025.04.15 version 2.0.0 Refactor project using TypeScript
+- 2025.12.18 version 3.0.0 Upgrade to Tiptap v3 and sync dependencies

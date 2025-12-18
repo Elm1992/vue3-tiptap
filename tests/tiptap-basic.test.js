@@ -158,11 +158,12 @@ vi.mock('@/components/vue3-tiptap/extensions/index', () => ({
   CodeBlockLights: {
     configure: vi.fn(() => ({ name: 'code-block-lights' }))
   },
-  searchReplace: { name: 'search-replace' },
+  SearchReplace: { name: 'search-replace' },
   Iframe: { name: 'iframe' },
   CustomTextStyle: { name: 'custom-text-style' },
   FormatBrush: { name: 'format-brush' },
   LineHeight: { name: 'line-height' },
+  Pdf: { name: 'pdf' },
   lowlight: {}
 }));
 

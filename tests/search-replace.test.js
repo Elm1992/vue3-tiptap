@@ -62,13 +62,13 @@ describe('SearchReplace Extension', () => {
   })
 
   it('应该正确处理正则表达式特殊字符', () => {
-    editor.setContent('<p>测试 [特殊] 字符</p>')
+    editor.commands.setContent('<p>测试 [特殊] 字符</p>')
     const result = editor.commands.search('[特殊]')
     expect(result).toBe(true)
   })
 
   it('应该支持大小写不敏感搜索', () => {
-    editor.setContent('<p>Test TEXT test</p>')
+    editor.commands.setContent('<p>Test TEXT test</p>')
     const result = editor.commands.search('test')
     expect(result).toBe(true)
   })

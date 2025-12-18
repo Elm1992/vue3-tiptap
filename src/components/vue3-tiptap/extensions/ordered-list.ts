@@ -18,9 +18,13 @@ const TextStyleName = "textStyle";
 
 const CustomOrderedList = OrderedList.extend<OrderedListOptions>({
 	addOptions() {
+		const parent = this.parent?.();
 		return {
-			...this.parent?.(),
-			defaultStyle: ""
+			...parent,
+			defaultStyle: "",
+			keepAttributes: parent?.keepAttributes ?? false,
+			keepMarks: parent?.keepMarks ?? true,
+			itemTypeName: parent?.itemTypeName ?? "listItem"
 		};
 	},
 	addAttributes() {

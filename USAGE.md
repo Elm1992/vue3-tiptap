@@ -3,7 +3,7 @@
 ## 安装
 
 ```bash
-npm install vue3-tiptap@2.0.1
+npm install vue3-tiptap@3.0.0
 ```
 
 ## 基本使用
@@ -36,7 +36,7 @@ import 'vue3-tiptap/dist/vue3-tiptap.css'
 确保你的项目中安装了以下 peerDependencies：
 
 ```bash
-npm install vue@^3.0.0 ant-design-vue@^4.0.0 @tiptap/vue-3@^2.0.0 @tiptap/starter-kit@^2.0.0
+npm install vue@^3.0.0 ant-design-vue@^4.0.0 @tiptap/vue-3@^3.0.0 @tiptap/starter-kit@^3.0.0 @tiptap/pm@^3.0.0
 ```
 
 ## 功能特性

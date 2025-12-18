@@ -1,5 +1,6 @@
 import { mount } from "@vue/test-utils";
 import { describe, it, expect, beforeEach, vi } from 'vitest';
+import { ref } from "vue";
 import Toolbar from "@/components/vue3-tiptap/toolbar/classic/index.vue";
 
 // Mock editor
@@ -90,11 +91,21 @@ vi.mock('ant-design-vue', () => ({
 
 // Mock hooks
 vi.mock('@/hooks/useModal', () => ({
-  useModal: vi.fn(() => ({
-    visible: false,
-    toggleModal: vi.fn(),
-    closeModal: vi.fn()
-  }))
+  useModal: vi.fn(() => {
+    const visible = ref(false);
+    return {
+      visible,
+      toggleModal: vi.fn(() => {
+        visible.value = !visible.value;
+      }),
+      closeModal: vi.fn(() => {
+        visible.value = false;
+      }),
+      openModal: vi.fn(() => {
+        visible.value = true;
+      })
+    };
+  })
 }));
 
 // Mock child components
@@ -106,7 +117,7 @@ const mockComponents = {
   },
   Dvider: {
     name: 'Dvider',
-    template: '<div class="divider">|</div>'
+    template: '<div class="x-divider">|</div>'
   },
   FontColor: {
     name: 'FontColor',
@@ -256,7 +267,7 @@ describe('Toolbar Component', () => {
 
   it('应该包含分隔符', () => {
     // 检查是否有分隔符组件
-    const dividers = wrapper.findAllComponents({ name: 'Dvider' });
+    const dividers = wrapper.findAll('.x-divider');
     expect(dividers.length).toBeGreaterThan(0);
   });
 

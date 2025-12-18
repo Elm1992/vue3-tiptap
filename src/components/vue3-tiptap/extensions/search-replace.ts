@@ -99,7 +99,16 @@ const searchReplace = Extension.create<SearchReplaceOptions>({
 			search:
 				(query: string) =>
 				({ dispatch, tr }) => {
-					if (!query.trim()) return false;
+					if (!query.trim()) {
+						if (dispatch) {
+							this.options.currentQuery = "";
+							this.options.activeIndex = 0;
+							this.options.decorations = [];
+							tr.setMeta(searchPluginKey, { decorations: [] });
+							emitter.emit("search", this.options);
+						}
+						return true;
+					}
 					this.options.currentQuery = query;
 					if (dispatch) {
 						try {

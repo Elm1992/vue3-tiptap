@@ -1,4 +1,4 @@
-import TextStyle, { type TextStyleOptions } from "@tiptap/extension-text-style";
+import { TextStyle, type TextStyleOptions } from "@tiptap/extension-text-style";
 
 interface CustomTextStyleAttributes {
 	fontSize?: number | string | null;
@@ -14,8 +14,8 @@ const CustomTextStyle = TextStyle.extend<
 			...this.parent?.(),
 			fontSize: {
 				default: null,
-				parseHTML: element => element.style.fontSize.replace("px", ""),
-				renderHTML: attributes => {
+				parseHTML: (element: HTMLElement) => element.style.fontSize?.replace("px", "") ?? null,
+				renderHTML: (attributes: CustomTextStyleAttributes) => {
 					if (!attributes["fontSize"]) {
 						return {};
 					}

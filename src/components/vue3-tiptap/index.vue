@@ -11,9 +11,10 @@
 </template>
 
 <script setup lang="ts">
-import { onMounted, provide, ref, watch, withDefaults } from "vue";
+import { onMounted, onBeforeUnmount, provide, ref, watch } from "vue";
 import { useEditor, EditorContent } from "@tiptap/vue-3";
-import StarterKit from "@tiptap/starter-kit";
+import type { AnyExtension, Extensions } from "@tiptap/core";
+import StarterKit, { type StarterKitOptions } from "@tiptap/starter-kit";
 import Toolbar from "./toolbar/classic/index.vue";
 import type { TiptapProps } from "./vue3-tiptap";
 import { ToggleFullScreenKey, IsFullScreenKey } from "./vue3-tiptap";
@@ -52,17 +53,21 @@ const emit = defineEmits<{
 	'update:modelValue': [value: string]
 }>();
 
-const extensions = [
-	StarterKit.configure({
-		orderedList: false,
-		bulletList: false,
-		codeBlock: false,
-		blockquote: {
-			HTMLAttributes: {
-				class: "x-blockquote"
-			}
+const starterKitOptions = {
+	orderedList: false,
+	bulletList: false,
+	codeBlock: false,
+	link: false,
+	underline: false,
+	blockquote: {
+		HTMLAttributes: {
+			class: "x-blockquote"
 		}
-	}),
+	}
+} as Partial<StarterKitOptions>;
+
+const extensions: Extensions = [
+	StarterKit.configure(starterKitOptions),
 	Underline.configure({
 		HTMLAttributes: {
 			class: "x-underline"
@@ -98,7 +103,7 @@ const extensions = [
 	FormatBrush,
 	LineHeight, 
 	Pdf
-];
+].map(item => item as AnyExtension);
 
 const wordCount = ref(0);
 const editor = useEditor({
@@ -130,7 +135,7 @@ const getWordCount = (editor: any) => {
 // 监听 modelValue 变化，更新编辑器内容
 watch(() => props.modelValue, (newValue) => {
 	if (editor.value && newValue !== editor.value.getHTML()) {
-		editor.value.commands.setContent(newValue || '', false);
+		editor.value.commands.setContent(newValue || '', { emitUpdate: false });
 	}
 }, { immediate: false });
 
@@ -139,6 +144,10 @@ provide(ToggleFullScreenKey, toggleFullscreen);
 
 onMounted(() => {
 	getWordCount(editor.value);
+});
+
+onBeforeUnmount(() => {
+	editor.value?.destroy();
 });
 </script>
 

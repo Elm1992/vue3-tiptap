@@ -1,6 +1,6 @@
 {
   "name": "vue3-tiptap",
-  "version": "2.0.4",
+  "version": "3.0.0",
   "type": "module",
   "main": "dist/vue3-tiptap.umd.cjs",
   "module": "dist/vue3-tiptap.js",
@@ -38,21 +38,25 @@
     "prepublishOnly": "npm run build"
   },
   "dependencies": {
+    "@ant-design/icons-vue": "^7.0.1",
     "@ctrl/tinycolor": "^4.1.0",
     "@swiftcarrot/color-fns": "^3.2.0",
-    "@tiptap/extension-code-block-lowlight": "^2.11.5",
-    "@tiptap/extension-color": "^2.11.5",
-    "@tiptap/extension-font-family": "^2.11.5",
-    "@tiptap/extension-highlight": "^2.11.5",
-    "@tiptap/extension-image": "^2.11.5",
-    "@tiptap/extension-link": "^2.11.5",
-    "@tiptap/extension-table": "^2.11.5",
-    "@tiptap/extension-table-cell": "^2.11.5",
-    "@tiptap/extension-table-header": "^2.11.5",
-    "@tiptap/extension-table-row": "^2.11.5",
-    "@tiptap/extension-text-align": "^2.11.5",
-    "@tiptap/extension-text-style": "^2.11.7",
-    "@tiptap/extension-underline": "^2.11.5",
+    "@tiptap/core": "^3.13.0",
+    "@tiptap/extension-bullet-list": "^3.13.0",
+    "@tiptap/extension-code-block-lowlight": "^3.13.0",
+    "@tiptap/extension-color": "^3.13.0",
+    "@tiptap/extension-font-family": "^3.13.0",
+    "@tiptap/extension-highlight": "^3.13.0",
+    "@tiptap/extension-image": "^3.13.0",
+    "@tiptap/extension-link": "^3.13.0",
+    "@tiptap/extension-ordered-list": "^3.13.0",
+    "@tiptap/extension-table": "^3.13.0",
+    "@tiptap/extension-table-cell": "^3.13.0",
+    "@tiptap/extension-table-header": "^3.13.0",
+    "@tiptap/extension-table-row": "^3.13.0",
+    "@tiptap/extension-text-align": "^3.13.0",
+    "@tiptap/extension-text-style": "^3.13.0",
+    "@tiptap/extension-underline": "^3.13.0",
     "@types/lodash-es": "^4.17.12",
     "@vueuse/core": "^13.0.0",
     "highlight.js": "^11.11.1",
@@ -61,18 +65,18 @@
     "sass": "^1.86.0"
   },
   "peerDependencies": {
-    "@tiptap/pm": "^2.0.0",
-    "@tiptap/starter-kit": "^2.0.0",
-    "@tiptap/vue-3": "^2.0.0",
-    "vue": "^3.0.0",
-    "ant-design-vue": "^4.0.0"
+    "@tiptap/pm": "^3.13.0",
+    "@tiptap/starter-kit": "^3.13.0",
+    "@tiptap/vue-3": "^3.13.0",
+    "ant-design-vue": "^4.0.0",
+    "vue": "^3.0.0"
   },
   "devDependencies": {
     "@testing-library/jest-dom": "^6.6.3",
     "@testing-library/vue": "^8.1.0",
-    "@tiptap/pm": "^2.11.5",
-    "@tiptap/starter-kit": "^2.11.5",
-    "@tiptap/vue-3": "^2.11.5",
+    "@tiptap/pm": "^3.13.0",
+    "@tiptap/starter-kit": "^3.13.0",
+    "@tiptap/vue-3": "^3.13.0",
     "@vitejs/plugin-vue": "^5.2.1",
     "@vue/test-utils": "^2.4.6",
     "@vue/tsconfig": "^0.7.0",
@@ -86,5 +90,6 @@
     "vitest": "^3.2.4",
     "vue-router": "^4.5.1",
     "vue-tsc": "^2.2.4"
-  }
+  },
+  "packageManager": "pnpm@10.22.0+sha512.bf049efe995b28f527fd2b41ae0474ce29186f7edcb3bf545087bd61fbbebb2bf75362d1307fda09c2d288e1e499787ac12d4fcb617a974718a6051f2eee741c"
 }
